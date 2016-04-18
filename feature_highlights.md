@@ -1,3 +1,5 @@
 Pyro4 Feature Highlights.
 
-[moo](feature_highlights/feature1)
+[futures](feature_futures)
+[async](feature_async)
+
