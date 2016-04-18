@@ -1,1 +1,4 @@
-Welcome to the Pyro4 wiki!
+Pyro4 Wiki.
+
+[Feature Highlights](feature_highlights)
+
