@@ -38,37 +38,30 @@ def completion_callback(value):
     return value * 2  # can do additional processing on the result from the future
 
 
-print("Calling function normally. Notice the time it takes to complete...")
+# normal call, will take a while to complete
 result = slow_function(4, 5)
-print("Result:", result)
 
-print("\nCalling function using Future.")
+
+# call using Future
 func = Pyro4.Future(slow_function)
 result = func(4, 5).then(completion_callback)
 
-print("We can continue right away and do other stuff while the result is being calculated!")
+# result is now a FutureResult
+# we can continue doing other stuff in the meantime
 time.sleep(1)
-print("Is the result already available?", result.ready)
-print("Wait max. 1 second, is it available then?")
-print(result.wait(1))
-print("Getting the result once it's ready...")
-print("Result:", result.value)
+
+print(result.ready)    # check if result is ready
+print(result.wait(1))  # wait max 1 sec, see if it's ready now
+print(result.value)    # wait until result is ready and get it
 ```
 
 Output:
 ```
-Calling function normally. Notice the time it takes to complete...
- <...delay...>
-Result: 9
-
-Calling function using Future.
-We can continue right away and do other stuff while the result is being calculated!
-Is the result already available? False
-Wait max. 1 second, is it available then?
   <...delay...>
 False
-Getting the result once it's ready...
+  <...delay...>
+False
   <...delay...>
 [Callback! The result seems to be ready: 9]
-Result: 18
+18
 ```
