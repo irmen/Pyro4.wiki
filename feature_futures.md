@@ -12,8 +12,8 @@ You can use it for any function within or outside the scope of Pyro itself.
 Pyro does use it for its own async remote calls, which are discussed [somewhere else](feature_async).
 
 A few things to know about:
-- *async* here is something else entirely as asynchronous (or non-blocking) I/O or Python's ``async`` module. Don't confuse them. In the context here it simply means that the function is ran in the background (using a worker thread) and that you can grab the result of it later on.
-- Pyro's Future class is similar to but not compatible with the [futures](https://docs.python.org/3/library/concurrent.futures.html#future-objects) from the Python standard library.
+- *async* here is something else entirely as asynchronous (or non-blocking) I/O and Python's ``asyncio`` module. Don't confuse it with those. In the context here it simply means that the function is running in the background (using a simple worker thread) and that you can grab the result of it later on.
+- Pyro's Future class is similar to but not compatible with the [Future](https://docs.python.org/3/library/concurrent.futures.html#future-objects) from the Python standard library.
 
 
 **Relevant references:**
