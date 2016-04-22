@@ -11,11 +11,11 @@ The call will be started but runs in the background, and you can retrieve the re
 In the meantime you can do your own business. It's possible to check on the asynchronous result to see if it's done yet.  You can even do this for batched calls, to improve performance even more because the whole batch of results
 is computed remotely for you and returned later in one go.
 
-Pyro utilizes the ``Futures`` to implement this, which is discussed [elsewhere](feature_futures).
+If your remote method doesn't return anything or you're not interested in the results, you can also choose to use **oneway** calls. This is even more efficient because your client doesn't even have to wait for the results to come back. However, this is something you usually configure in your *server* (you have to mark methods as being oneway), while the async method calls is purely a client side thing.
 
-A few things to know about:
+Finally:
 - *async* here is something else entirely as asynchronous (or non-blocking) I/O and Python's ``asyncio`` module. Don't confuse it with those. In the context here it simply means that the remote call is running in the background (using a simple worker thread) and that you can grab the result of it later on.
-- if your remote method doesn't return anything or you're not interested in the results, you can also choose to use *oneway* calls. This is even more efficient because your client doesn't even have to wait for the results to come back.
+- Pyro utilizes its``Futures`` to implement this, which is discussed [elsewhere](feature_futures).
 
 **Relevant references:**
 - [documentation on async](https://pythonhosted.org/Pyro4/clientcode.html#asynchronous-future-remote-calls-call-chains)
