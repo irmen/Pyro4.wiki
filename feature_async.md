@@ -23,9 +23,34 @@ A few things to know about:
 - [the "async" example](../tree/master/examples/async)
 - [the "oneway" example](../tree/master/examples/oneway)
 
+### Example code (server):
+```python
+import time
+import Pyro4
 
-### Example code:
+Pyro4.config.REQUIRE_EXPOSE = True
 
+
+@Pyro4.expose
+class Thingy(object):
+    def slow_operation(self, a, b):
+        print("adding {0} to {1} after a delay".format(a, b))
+        time.sleep(4)  # pretend this is a long computation
+        return a+b
+
+    def operation(self, a, b):
+        print("adding {0} to {1} after a very slight delay".format(a, b))
+        time.sleep(0.5)
+        return a+b
+
+
+if __name__ == "__main__":
+    Pyro4.Daemon.serveSimple({
+        Thingy: "async.demo"
+    })
+```
+
+### Example code (client):
 ```python
 import time
 import Pyro4
@@ -66,9 +91,14 @@ with Pyro4.Proxy("PYRONAME:async.demo") as p:
 
 Output:
 ```
+   <...delay...>
 False
+   <...delay...>
 False
+   <...delay...>
 5
+   <...delay...>
 [144, 169, 196, 225, 256]
+   <...delay...>
 done
 ```
